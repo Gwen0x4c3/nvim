@@ -59,6 +59,13 @@ return {
     end,
   },
   {
+    "folke/snacks.nvim",
+    optional = true,
+    keys = {
+      { "<leader>gd", false },
+    },
+  },
+  {
     "sindrets/diffview.nvim",
     keys = {
       { "<leader>gd", "<cmd>DiffviewOpen<cr>",          desc = "DiffView Open" },
