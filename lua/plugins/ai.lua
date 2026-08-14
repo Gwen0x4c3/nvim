@@ -90,11 +90,15 @@ return {
             cmd = { "aiden" },
             title = "Aiden CLI",
           },
+          traex = {
+            cmd = { "traex" },
+            title = "Traex",
+          },
         },
         mux = {
           enabled = true,
           backend = "tmux",
-        }
+        },
       },
     },
     keys = {

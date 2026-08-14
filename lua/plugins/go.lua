@@ -6,8 +6,8 @@ return {
     opts = {
       servers = {
         gopls = {
-          -- 使用 trae-gopls 替代官方 gopls，大幅降低内存占用
-          cmd = { "trae-gopls" },
+          -- 优先使用 trae-gopls 降低内存占用；没有安装时回退到 Mason/系统 PATH 里的 gopls
+          cmd = vim.fn.executable("trae-gopls") == 1 and { "trae-gopls" } or nil,
           settings = {
             gopls = {
               analyses = {

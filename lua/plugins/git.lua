@@ -68,10 +68,31 @@ return {
   {
     "sindrets/diffview.nvim",
     keys = {
-      { "<leader>gd", "<cmd>DiffviewOpen<cr>",          desc = "DiffView Open" },
-      { "<leader>gH", "<cmd>DiffviewFileHistory %<cr>", desc = "DiffView File History" },
-      { "<leader>gq", "<cmd>DiffviewClose<cr>",         desc = "DiffView Close" },
+      { "<leader>gd", "<cmd>DiffviewOpen<cr>",             desc = "DiffView Open (working tree)" },
+      { "<leader>gm", "<cmd>DiffviewOpen master...HEAD<cr>", desc = "DiffView vs master (3-dot)" },
+      { "<leader>gh", "<cmd>DiffviewFileHistory<cr>",      desc = "DiffView History (all)" },
+      { "<leader>gH", "<cmd>DiffviewFileHistory %<cr>",    desc = "DiffView File History" },
+      { "<leader>gq", "<cmd>DiffviewClose<cr>",            desc = "DiffView Close" },
     },
+    opts = function()
+      local actions = require("diffview.actions")
+      return {
+        hooks = {
+          diff_buf_read = function()
+            -- Auto-unfold all unchanged context when a diff buffer opens
+            vim.schedule(function()
+              vim.cmd("normal! zR")
+            end)
+          end,
+        },
+        keymaps = {
+          view = {
+            { "n", "<leader>uf", actions.open_all_folds,  { desc = "Unfold all context" } },
+            { "n", "<leader>cf", actions.close_all_folds, { desc = "Collapse all context" } },
+          },
+        },
+      }
+    end,
   }
 }
 
