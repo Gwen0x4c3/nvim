@@ -20,6 +20,16 @@ return {
     "dnlhc/glance.nvim",
     event = "LspAttach",
     config = function()
+      vim.api.nvim_create_autocmd("FileType", {
+        group = vim.api.nvim_create_augroup("glance_list_window", { clear = true }),
+        pattern = "Glance",
+        callback = function()
+          -- The floating list inherits cursor and scroll binding from the source window.
+          vim.opt_local.cursorbind = false
+          vim.opt_local.scrollbind = false
+        end,
+      })
+
       require("glance").setup({
         border = {
           enable = true,
@@ -34,14 +44,6 @@ return {
           fold_closed = "",
           fold_open = "",
           folded = true,
-        },
-        mappings = {
-          list = {
-            ["<CR>"] = "jump",
-            ["o"] = "jump",
-            ["q"] = "close",
-            ["<Esc>"] = "close",
-          },
         },
       })
     end,

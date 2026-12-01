@@ -25,6 +25,9 @@ return {
   -- ~/.config/nvim/lua/plugins/snacks.lua
   {
     "folke/snacks.nvim",
+    keys = {
+      { "<leader>gr", function() Snacks.picker.lsp_references() end, desc = "LSP References" },
+    },
     opts = {
       picker = {
         sources = {
@@ -33,6 +36,14 @@ return {
             ignored = true,
             git_status = true,
             follow_file = true,
+          },
+          lsp_references = {
+            focus = "list",
+            win = {
+              input = { wo = { cursorbind = false, scrollbind = false } },
+              list = { wo = { cursorbind = false, scrollbind = false } },
+              preview = { wo = { cursorbind = false, scrollbind = false } },
+            },
           },
         },
         icons = {
