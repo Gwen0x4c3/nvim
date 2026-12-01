@@ -67,13 +67,13 @@ return {
   --     { "<leader>ad", "<cmd>ClaudeCodeDiffDeny<cr>", desc = "Deny diff" },
   --   },
   -- },
-  {
-    "https://code.byted.org/chenjiaqi.cposture/codeverse.vim.git",
-    dependencies = {
-      "hrsh7th/nvim-cmp", -- 必须保留
-    },
-    config = function() end,
-  },
+  -- {
+  --   "https://code.byted.org/chenjiaqi.cposture/codeverse.vim.git",
+  --   dependencies = {
+  --     "hrsh7th/nvim-cmp", -- 必须保留
+  --   },
+  --   config = function() end,
+  -- },
 
   -- ~/.config/nvim/lua/plugins/sidekick.lua
   {

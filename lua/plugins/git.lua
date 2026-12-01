@@ -59,6 +59,29 @@ return {
     end,
   },
   {
+    "Yu-Leo/blame-column.nvim",
+    cmd = "BlameColumnToggle",
+    keys = {
+      { "<leader>ga", "<cmd>BlameColumnToggle<cr>", desc = "Toggle Git Blame Column" },
+    },
+    opts = {
+      structurizer_fn = function(info, line)
+        if line.is_modified then
+          return require("blame-column.structurizers").colorized_date_author(info, line)
+        end
+
+        return {
+          format = " %s %s ",
+          fields = {
+            { text = os.date("%Y-%m-%d", line.author_time) },
+            { text = line.author },
+          },
+          hl = line.hash,
+        }
+      end,
+    },
+  },
+  {
     "folke/snacks.nvim",
     optional = true,
     keys = {
